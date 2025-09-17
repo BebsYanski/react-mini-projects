@@ -1,12 +1,13 @@
 .wrapper {
     display: flex;
-    height: 100dvh;
+    min-height: 100dvh;
     width: 100vh;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     gap: 20px;
     background: #222;
+    padding: 20px 0;
 }
 
 .wrapper .btn {
