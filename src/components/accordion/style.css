@@ -4,6 +4,19 @@
     width: 100vh;
     justify-content: center;
     align-items: center;
+    flex-direction: column;
+    gap: 20px;
+    background: #222;
+}
+
+.wrapper .btn {
+    padding: 10px 20px;
+    border: none;
+    background: #614;
+    color: #fff;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 5px;
 }
 
 .accordion {
