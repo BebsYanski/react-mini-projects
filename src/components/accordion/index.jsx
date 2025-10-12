@@ -32,7 +32,7 @@ const Accordion = () => {
         className={multiSelect && "btn"}
         onClick={() => setMultiSelect(!multiSelect)}
       >
-        Enable Multiselection
+        {multiSelect ? "Return to Normal" : "Enable Multiselection"}
       </button>
       <div className="accordion">
         {data && data.length > 0 ? (
