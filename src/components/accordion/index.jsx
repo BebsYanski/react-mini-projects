@@ -27,39 +27,43 @@ const Accordion = () => {
   }
 
   return (
-    <div className="wrapper">
-      <button
-        className={multiSelect && "btn"}
-        onClick={() => setMultiSelect(!multiSelect)}
-      >
-        {multiSelect ? "Return to Normal" : "Enable Multiselection"}
-      </button>
-      <div className="accordion">
-        {data && data.length > 0 ? (
-          data.map((dataItem) => (
-            <div key={dataItem.id} className="item">
-              <div
-                onClick={
-                  multiSelect
-                    ? () => handleMultiSelection(dataItem.id)
-                    : () => handleSingleSelection(dataItem.id)
-                }
-                className="title"
-              >
-                <h3>{dataItem.question}</h3>
-                <span>+</span>
+    <section>
+      <div className="wrapper">
+        <h1>Accordion</h1>
+
+        <button
+          className={multiSelect && "btn"}
+          onClick={() => setMultiSelect(!multiSelect)}
+        >
+          {multiSelect ? "Return to Normal" : "Enable Multiselection"}
+        </button>
+        <div className="accordion">
+          {data && data.length > 0 ? (
+            data.map((dataItem) => (
+              <div key={dataItem.id} className="item">
+                <div
+                  onClick={
+                    multiSelect
+                      ? () => handleMultiSelection(dataItem.id)
+                      : () => handleSingleSelection(dataItem.id)
+                  }
+                  className="title"
+                >
+                  <h3>{dataItem.question}</h3>
+                  <span>+</span>
+                </div>
+                {selected === dataItem.id ||
+                selectedItems.indexOf(dataItem.id) !== -1 ? (
+                  <div className="answer">{dataItem.answer}</div>
+                ) : null}
               </div>
-              {selected === dataItem.id ||
-              selectedItems.indexOf(dataItem.id) !== -1 ? (
-                <div className="answer">{dataItem.answer}</div>
-              ) : null}
-            </div>
-          ))
-        ) : (
-          <div>No data found!</div>
-        )}
+            ))
+          ) : (
+            <div>No data found!</div>
+          )}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 
